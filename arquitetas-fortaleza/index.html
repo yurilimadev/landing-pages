@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[Nome do Estúdio] — Arquitetura em Fortaleza</title>
+<meta name="description" content="Projetos de arquitetura e interiores em Fortaleza. Ficha técnica de cada projeto, etapas claras e conversa de 20 minutos.">
+<style>
+  :root{
+    --areia:#f4f1ea; --areia2:#e9e3d7; --tinta:#1b1916; --tinta2:#4a453d;
+    --barro:#9a5b3f; --barro2:#7d462f; --verde:#3d4a3b; --linha:#d6cec0;
+    --branco:#fffdf9; --sombra:0 1px 2px rgba(27,25,22,.06),0 12px 32px rgba(27,25,22,.08);
+    --serif: Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--areia);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.05}
+  h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15}
+  h3{font-size:1.15rem}
+  p{margin:0 0 1rem}
+  a{color:inherit}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--barro);font-weight:600}
+  .demo-bar{background:var(--tinta);color:var(--areia);font-size:.78rem;text-align:center;padding:.55rem 1rem;letter-spacing:.04em}
+  .demo-bar b{color:#e9c9a8}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.7rem 0;min-height:62px}
+  .logo{display:inline-flex;align-items:baseline;gap:.4rem;font-family:var(--serif);font-size:1.1rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;flex-shrink:0}
+  .logo b{font-weight:400}
+  .logo .dot{color:var(--barro)}
+  .logo .desc{font-family:var(--sans);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta2)}
+  .menu{display:flex;gap:clamp(.9rem,2vw,1.7rem);align-items:center;white-space:nowrap}
+  .menu a:not(.btn){font-size:.85rem;text-decoration:none;color:var(--tinta2)}
+  .menu a:not(.btn):hover{color:var(--tinta)}
+  .menu .btn{padding:.62rem 1.05rem;font-size:.82rem}
+  .mnav{display:none;position:relative}
+  .mnav summary{list-style:none;cursor:pointer;border:1px solid var(--tinta);border-radius:999px;padding:.48rem .95rem;font-size:.8rem;font-weight:600;white-space:nowrap}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav[open] summary{background:var(--tinta);color:var(--areia)}
+  .mpanel{position:absolute;right:0;top:calc(100% + .55rem);background:var(--branco);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);padding:.55rem;display:grid;gap:.1rem;min-width:230px;z-index:40}
+  .mpanel a{padding:.62rem .7rem;border-radius:8px;text-decoration:none;font-size:.9rem;color:var(--tinta)}
+  .mpanel a:hover{background:var(--areia2)}
+  .mpanel .btn{margin-top:.35rem;justify-content:center;color:var(--branco)}
+  section[id],main[id]{scroll-margin-top:80px}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;text-decoration:none;font-family:var(--sans);font-size:.9rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.18s}
+  .btn-primary{background:var(--verde);color:var(--branco)}
+  .btn-primary:hover{background:#2f3a2d;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--tinta);color:var(--tinta)}
+  .btn-ghost:hover{background:var(--tinta);color:var(--areia)}
+  .hero{padding:clamp(3rem,7vw,5.5rem) 0 3rem}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero p.lead{font-size:1.08rem;color:var(--tinta2);max-width:38ch;margin-top:1.2rem}
+  .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+  .hero-note{margin-top:1.2rem;font-size:.8rem;color:var(--tinta2)}
+  .ph{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#cfc3af 0%,#b8a48b 45%,#8f7a63 100%);box-shadow:var(--sombra)}
+  .ph::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(27,25,22,.55);padding:.3rem .55rem;border-radius:4px}
+  .ph-hero{aspect-ratio:4/5}
+  .ph-hero::before{content:"";position:absolute;inset:0;background:
+     linear-gradient(105deg,transparent 46%,rgba(255,255,255,.22) 46.5%,transparent 47%),
+     linear-gradient(15deg,transparent 62%,rgba(27,25,22,.16) 62.5%,transparent 63%);}
+  .stats{border-block:1px solid var(--linha);background:var(--areia2)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0}
+  .stat b{display:block;font-family:var(--serif);font-size:1.6rem;line-height:1}
+  .stat span{font-size:.74rem;color:var(--tinta2);letter-spacing:.06em;text-transform:uppercase}
+  section{padding:clamp(3.5rem,7vw,6rem) 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.2rem;flex-wrap:wrap}
+  .sec-head p{max-width:44ch;color:var(--tinta2);margin:.6rem 0 0}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:var(--branco);border:1px solid var(--linha);border-radius:18px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+  .card .ph{border-radius:0;box-shadow:none;aspect-ratio:4/3}
+  .card-body{padding:1.2rem 1.2rem 1.35rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+  .card h3{font-family:var(--serif);font-size:1.25rem}
+  .ficha{display:grid;grid-template-columns:1fr 1fr;gap:.55rem .8rem;margin:0;padding-top:.9rem;border-top:1px solid var(--linha)}
+  .ficha div{min-width:0}
+  .ficha dt{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--barro);font-weight:700}
+  .ficha dd{margin:.1rem 0 0;font-size:.86rem;color:var(--tinta)}
+  .method{background:var(--verde);color:var(--areia)}
+  .method .eyebrow{color:#c9b79b}
+  .method h2{color:var(--branco)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2.4rem}
+  .step{border-top:1px solid rgba(244,241,234,.25);padding-top:1rem}
+  .step b{display:block;font-family:var(--serif);font-size:2rem;color:#c9b79b;line-height:1}
+  .step h3{color:var(--branco);margin:.6rem 0 .4rem;font-family:var(--sans);font-size:.95rem;font-weight:600}
+  .step p{font-size:.84rem;color:#d9d3c7;margin:0}
+  .step em{display:block;margin-top:.5rem;font-size:.72rem;color:#c9b79b;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+  .reviews{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:start}
+  .rev-list{display:grid;gap:1rem}
+  .rev{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:1.1rem 1.2rem}
+  .rev .stars{color:var(--barro);letter-spacing:.12em;font-size:.9rem}
+  .rev q{display:block;font-family:var(--serif);font-size:1.05rem;line-height:1.4;margin:.35rem 0 .6rem;quotes:none}
+  .rev small{color:var(--tinta2);font-size:.78rem}
+  .rev-empty{border:1px dashed #b9ae9c;background:transparent;color:var(--tinta2)}
+  .rev-empty b{color:var(--tinta)}
+  .gscore{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:1.5rem;text-align:center}
+  .gscore .big{font-family:var(--serif);font-size:3.4rem;line-height:1}
+  .gscore .stars{color:var(--barro);letter-spacing:.16em}
+  .gscore p{font-size:.82rem;color:var(--tinta2);margin:.5rem 0 0}
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .duo .ph{aspect-ratio:3/4}
+  .about p{color:var(--tinta2)}
+  .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+  .tag{font-size:.74rem;border:1px solid var(--linha);border-radius:999px;padding:.35rem .7rem;color:var(--tinta2);background:var(--branco)}
+  .contact{background:var(--areia2);border-top:1px solid var(--linha)}
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .contact h2{margin-bottom:.8rem}
+  .contact .lead{color:var(--tinta2);max-width:40ch}
+  .contact-list{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem;font-size:.9rem}
+  .contact-list li{display:flex;gap:.6rem;align-items:flex-start}
+  .contact-list span{color:var(--barro)}
+  form{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:1.6rem;box-shadow:var(--sombra);display:grid;gap:.9rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta2);font-weight:700}
+  input,select,textarea{width:100%;margin-top:.35rem;padding:.75rem .8rem;border:1px solid #c9bfae;border-radius:10px;background:var(--branco);font:inherit;font-size:.92rem;color:var(--tinta)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--barro);outline-offset:1px;border-color:var(--barro)}
+  textarea{resize:vertical;min-height:80px}
+  form .btn-primary{justify-content:center;margin-top:.3rem}
+  .fine{font-size:.72rem;color:var(--tinta2);margin:0}
+  .status{font-size:.82rem;padding:.6rem .8rem;border-radius:8px;display:none}
+  .status.show{display:block}
+  .status.err{background:#f7e6e1;color:#7d2f1a}
+  .status.ok{background:#e7efe4;color:#2f4a2a}
+  footer{padding:2.2rem 0;border-top:1px solid var(--linha)}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--tinta2)}
+  .foot a{text-decoration:none}
+  @media (max-width:980px){
+    .menu{display:none}
+    .mnav{display:block}
+    .hero-grid,.reviews,.about,.contact-grid{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .ph-hero{aspect-ratio:4/3;order:-1}
+  }
+  @media (max-width:560px){
+    .steps,.row{grid-template-columns:1fr}
+    .duo{grid-template-columns:1fr 1fr}
+    .demo-bar{font-size:.66rem;padding:.45rem .7rem;line-height:1.4}
+    .hero{padding-top:2.2rem}
+    form{padding:1.15rem}
+  }
+  @media (max-width:430px){
+    .logo .desc{display:none}
+    .stats-grid{gap:.7rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">DEMONSTRAÇÃO · conteúdo de exemplo · não é o site oficial do estúdio</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><b>[Nome]</b><span class="dot">.</span><span class="desc">Arquitetura</span></a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#metodo">Como trabalhamos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#sobre">Quem somos</a>
+      <a class="btn btn-primary" href="#contato">Agendar conversa</a>
+    </nav>
+    <details class="mnav">
+      <summary>Menu</summary>
+      <div class="mpanel">
+        <a href="#projetos">Projetos</a>
+        <a href="#metodo">Como trabalhamos</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#sobre">Quem somos</a>
+        <a class="btn btn-primary" href="#contato">Agendar conversa</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="topo">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Arquitetura e interiores · Fortaleza, CE</span>
+        <h1>Projeto com método,<br>para viver sem reformar de novo.</h1>
+        <p class="lead">Casas, apartamentos e espaços comerciais em Fortaleza. Cada projeto sai com ficha técnica completa — metragem, escopo, prazo e etapa — para você saber exatamente o que está contratando.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contato">Agendar conversa de 20 min</a>
+          <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+        </div>
+        <p class="hero-note">Primeira conversa sem custo · resposta em até 1 dia útil</p>
+      </div>
+      <div class="ph ph-hero" data-label="Foto do projeto principal"></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>[00]</b><span>Projetos entregues</span></div>
+      <div class="stat"><b>[0.000]</b><span>m² projetados</span></div>
+      <div class="stat"><b>[00]</b><span>Bairros atendidos</span></div>
+      <div class="stat"><b>[0,0]</b><span>Nota no Google</span></div>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Portfólio</span>
+          <h2>Três projetos, com ficha aberta</h2>
+          <p>Foto é o começo. O que evita surpresa é a ficha: onde fica, quantos metros, em que ano e qual foi o escopo.</p>
+        </div>
+        <a class="btn btn-ghost" href="#contato">Quero um projeto assim</a>
+      </div>
+
+      <div class="projects">
+        <article class="card">
+          <div class="ph" data-label="Foto · projeto 01"></div>
+          <div class="card-body">
+            <h3>[Nome do projeto 01]</h3>
+            <dl class="ficha">
+              <div><dt>Bairro</dt><dd>[Bairro]</dd></div>
+              <div><dt>Área</dt><dd>[000] m²</dd></div>
+              <div><dt>Ano</dt><dd>[2025]</dd></div>
+              <div><dt>Escopo</dt><dd>[Casa nova]</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph" data-label="Foto · projeto 02"></div>
+          <div class="card-body">
+            <h3>[Nome do projeto 02]</h3>
+            <dl class="ficha">
+              <div><dt>Bairro</dt><dd>[Bairro]</dd></div>
+              <div><dt>Área</dt><dd>[00] m²</dd></div>
+              <div><dt>Ano</dt><dd>[2024]</dd></div>
+              <div><dt>Escopo</dt><dd>[Reforma + interiores]</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph" data-label="Foto · projeto 03"></div>
+          <div class="card-body">
+            <h3>[Nome do projeto 03]</h3>
+            <dl class="ficha">
+              <div><dt>Bairro</dt><dd>[Bairro]</dd></div>
+              <div><dt>Área</dt><dd>[000] m²</dd></div>
+              <div><dt>Ano</dt><dd>[2023]</dd></div>
+              <div><dt>Escopo</dt><dd>[Comercial]</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo" class="method">
+    <div class="wrap">
+      <span class="eyebrow">Como trabalhamos</span>
+      <h2>Quatro etapas, com prazo em cada uma</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Conversa e briefing</h3><p>Entendemos o terreno, o uso e o orçamento antes de desenhar.</p><em>1 a 2 semanas</em></div>
+        <div class="step"><b>02</b><h3>Estudo preliminar</h3><p>Implantação, volumetria e plantas. Você aprova ou ajusta aqui.</p><em>2 a 3 semanas</em></div>
+        <div class="step"><b>03</b><h3>Projeto executivo</h3><p>Detalhamento, materiais e lista de compras para orçar a obra.</p><em>3 a 5 semanas</em></div>
+        <div class="step"><b>04</b><h3>Acompanhamento</h3><p>Visitas e respostas à obra para o projeto sair como foi desenhado.</p><em>conforme obra</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes">
+    <div class="wrap reviews">
+      <div>
+        <span class="eyebrow">Avaliações</span>
+        <h2>O que dizem quem já construiu</h2>
+        <p style="color:var(--tinta2);max-width:42ch">Avaliação real, com nome e tipo de obra, vale mais que qualquer frase de efeito.</p>
+        <div class="rev-list">
+          <div class="rev rev-empty">
+            <b>Espaço reservado para a primeira avaliação real.</b>
+            <p style="font-size:.85rem;margin:.4rem 0 0">Quando existir, cole aqui o texto do Google com nome e tipo de obra. Não preencher com depoimento inventado.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="gscore">
+        <div class="big">[0,0]</div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p><b>[00] avaliações</b> no Google<br>Perfil: [link do perfil]</p>
+        <p style="margin-top:1rem">O selo só entra quando houver avaliação real. Até lá, este bloco fica oculto.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div class="duo">
+        <div class="ph" data-label="Foto · arquiteta 1"></div>
+        <div class="ph" data-label="Foto · arquiteta 2"></div>
+      </div>
+      <div>
+        <span class="eyebrow">Quem somos</span>
+        <h2>Duas arquitetas, um método só</h2>
+        <p>Somos [Nome 1] e [Nome 2], arquitetas e urbanistas com registro no CAU. Trabalhamos em Fortaleza com projetos residenciais e comerciais, do estudo inicial ao acompanhamento de obra.</p>
+        <p>Nosso compromisso é simples: você sabe o que está sendo feito, quanto custa e quando fica pronto — em cada etapa.</p>
+        <div class="tags">
+          <span class="tag">CAU [nº]</span>
+          <span class="tag">Residencial</span>
+          <span class="tag">Interiores</span>
+          <span class="tag">Comercial</span>
+          <span class="tag">Fortaleza e região</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contato</span>
+        <h2>Conte o que você quer construir</h2>
+        <p class="lead">Seis campos. Com isso já dá para dizer se o projeto cabe no seu momento — ou o que precisa ser ajustado antes.</p>
+        <ul class="contact-list">
+          <li><span aria-hidden="true">→</span> Resposta em até 1 dia útil</li>
+          <li><span aria-hidden="true">→</span> Conversa de 20 minutos, sem custo</li>
+          <li><span aria-hidden="true">→</span> Atendimento em Fortaleza e região</li>
+        </ul>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="row">
+          <div>
+            <label for="nome">Seu nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="zap">WhatsApp</label>
+            <input id="zap" name="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 9 0000-0000" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="tipo">Tipo de projeto</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecione</option>
+              <option>Casa nova</option>
+              <option>Reforma</option>
+              <option>Interiores</option>
+              <option>Comercial</option>
+            </select>
+          </div>
+          <div>
+            <label for="area">Metragem aproximada</label>
+            <input id="area" name="area" type="text" inputmode="numeric" placeholder="ex.: 120 m²" required>
+          </div>
+        </div>
+
+        <div>
+          <label for="etapa">Em que etapa você está</label>
+          <select id="etapa" name="etapa" required>
+            <option value="">Selecione</option>
+            <option>Tenho o terreno</option>
+            <option>Tenho planta / projeto antigo</option>
+            <option>Já comecei a obra</option>
+            <option>Ainda estou decidindo</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="msg">Algo mais que ajude a entender (opcional)</label>
+          <textarea id="msg" name="msg" placeholder="Bairro, prazo, o que mais incomoda hoje..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
+        <p class="fine">Ao enviar, abre o WhatsApp com a mensagem pronta. Nenhum dado é armazenado neste site.</p>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>[Nome do Estúdio] · Arquitetura e Urbanismo · Fortaleza, CE</div>
+    <div>CAU [nº] · <a href="#contato">Contato</a> · <a href="#topo">Voltar ao topo</a></div>
+  </div>
+</footer>
+
+<script>
+  // Configure aqui o número com DDI+DDD, só dígitos. Ex.: "5585987654321".
+  // Enquanto estiver vazio, o formulário não envia e avisa que é demonstração.
+  var WHATSAPP = "";
+
+  var form = document.getElementById("form");
+  var statusBox = document.getElementById("status");
+
+  // Fecha o menu mobile ao escolher uma âncora.
+  document.querySelectorAll(".mpanel a").forEach(function(a){
+    a.addEventListener("click", function(){
+      var d = a.closest("details");
+      if(d) d.removeAttribute("open");
+    });
+  });
+
+  function show(msg, kind){
+    statusBox.textContent = msg;
+    statusBox.className = "status show " + kind;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    var nome = document.getElementById("nome").value.trim();
+    var zap = document.getElementById("zap").value.trim();
+    var tipo = document.getElementById("tipo").value;
+    var area = document.getElementById("area").value.trim();
+    var etapa = document.getElementById("etapa").value;
+    var msg = document.getElementById("msg").value.trim();
+
+    if(!nome || !zap || !tipo || !area || !etapa){
+      show("Preencha nome, WhatsApp, tipo de projeto, metragem e etapa.", "err");
+      return;
+    }
+    if(zap.replace(/\D/g,"").length < 10){
+      show("Confira o WhatsApp: precisa de DDD e número.", "err");
+      return;
+    }
+
+    if(!WHATSAPP){
+      show("Demonstração: o WhatsApp ainda não foi configurado. No arquivo, preencha a constante WHATSAPP.", "err");
+      return;
+    }
+
+    var texto = "Olá! Vim pelo site.\n\n"
+      + "Nome: " + nome + "\n"
+      + "WhatsApp: " + zap + "\n"
+      + "Projeto: " + tipo + "\n"
+      + "Metragem: " + area + "\n"
+      + "Etapa: " + etapa
+      + (msg ? "\n\n" + msg : "");
+
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank", "noopener");
+    show("Mensagem pronta. Se o WhatsApp não abriu, verifique o bloqueador de pop-up.", "ok");
+  });
+</script>
+</body>
+</html>

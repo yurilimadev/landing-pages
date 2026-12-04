@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Índice de landing pages de demonstração. Cada página fica em sua própria pasta e é publicada pelo GitHub Pages.">
+<title>Landing pages — índice</title>
+<style>
+  :root{
+    --areia:#f4f1ea; --areia2:#e9e3d7; --tinta:#1b1916; --tinta2:#4a453d;
+    --barro:#9a5b3f; --verde:#3d4a3b; --linha:#d6cec0; --branco:#fffdf9;
+    --serif: Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--areia);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+  a{color:inherit}
+  .wrap{width:min(1000px,92vw);margin-inline:auto}
+  .top{border-bottom:1px solid var(--linha);padding:1.1rem 0}
+  .top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .brand{font-family:var(--serif);font-size:1.1rem}
+  .brand span{color:var(--barro)}
+  .top small{color:var(--tinta2);font-size:.8rem}
+  header.hero{padding:clamp(3rem,7vw,5rem) 0 1rem}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;max-width:20ch}
+  .lead{color:var(--tinta2);max-width:52ch;margin:1.1rem 0 0}
+  main{padding-bottom:5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:2.4rem}
+  .card{display:flex;flex-direction:column;gap:.7rem;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:1.3rem;text-decoration:none;transition:.18s;min-height:190px}
+  .card:hover{border-color:var(--tinta);transform:translateY(-2px)}
+  .card .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+  .tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--barro);border:1px solid var(--linha);border-radius:999px;padding:.22rem .55rem;background:var(--areia)}
+  .tag.live{color:var(--verde)}
+  .card h2{font-size:1.4rem;line-height:1.15}
+  .card p{color:var(--tinta2);font-size:.9rem;margin:0}
+  .card .go{margin-top:auto;font-size:.82rem;font-weight:600;color:var(--verde)}
+  footer{border-top:1px solid var(--linha);padding:1.6rem 0 2.4rem;color:var(--tinta2);font-size:.8rem}
+  footer p{margin:.2rem 0}
+  code{font-size:.82em;background:var(--areia2);padding:.1rem .35rem;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="brand">landing<span>·</span>pages</div>
+    <small>GitHub Pages · páginas de demonstração</small>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Uma pasta por landing page.</h1>
+    <p class="lead">Cada página é autocontida e vive em sua própria pasta. O GitHub Pages publica a raiz deste repositório; adicionar uma página nova é criar a pasta e abrir um pull request.</p>
+    <p class="lead">Páginas marcadas como <strong>demonstração</strong> são propostas para prospecção: conteúdo de exemplo, faixa de aviso no topo e <code>noindex</code>. Não são o site oficial de ninguém.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="./arquitetas-fortaleza/">
+      <div class="row">
+        <span class="tag">Demonstração</span>
+        <span class="tag">Fortaleza/CE</span>
+      </div>
+      <h2>Estúdio de arquitetura</h2>
+      <p>Proposta de site para um estúdio de arquitetura em Fortaleza: ficha técnica por projeto, etapas do serviço e captação por WhatsApp.</p>
+      <span class="go">Abrir página →</span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Publicado por:</strong> GitHub Pages a partir da branch <code>main</code>, raiz do repositório.</p>
+    <p>Páginas de demonstração não devem ser indexadas por buscadores nem divulgadas como site oficial.</p>
+  </div>
+</footer>
+</body>
+</html>
