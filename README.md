@@ -36,6 +36,10 @@ Páginas de demonstração usadas na prospecção. Cada landing page fica em uma
 - **Autocontida.** Uma pasta precisa funcionar sozinha, offline, em qualquer servidor estático.
 - **Sem dado de cliente no repositório.** Público por padrão, então nada de telefone, e-mail ou documento real.
 
+## Origem
+
+A página `arquitetas-fortaleza/` foi importada do VPS em `~/prospeccao/demos/arquitetas-fortaleza` (04/12/2026). A partir daqui, a versão publicada é esta. Se o demo no VPS mudar, traga a mudança manualmente — não sobrescreva a pasta com `rsync`, senão o `noindex` e o README somem.
+
 ## Publicar
 
 O Pages está configurado para a branch `main`, pasta raiz. Para conferir:
